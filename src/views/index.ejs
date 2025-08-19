@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Shop</title>
+    <style>
+      body {
+          font-family: 'Inter', sans-serif;
+          background-color: #f0f4f8; /* Lighter background */
+          color: #333; /* Darker text for contrast */
+          margin: 0;
+          padding: 0;
+          line-height: 1.6;
+      }
+
+      body::-webkit-scrollbar {
+          width: 8px;
+      }
+
+      body::-webkit-scrollbar-track {
+          background: #e2e8f0;
+      }
+
+      body::-webkit-scrollbar-thumb {
+          background-color: #94a3b8;
+          border-radius: 4px;
+      }
+
+      body::-webkit-scrollbar-thumb:hover {
+          background-color: #64748b;
+      }
+
+      .buy-button {
+          display: inline-block;
+          padding: 0.75rem 2rem;
+          margin-bottom: 10px;
+          background-color: #3b82f6;
+          color: white;
+          font-size: 1rem;
+          font-weight: 600;
+          border-radius: 9999px;
+          border: none;
+          text-decoration: none;
+          cursor: pointer;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          transition: background-color 0.3s ease, transform 0.3s ease;
+      }
+
+      .buy-button:hover {
+          background-color: #2563eb;
+          transform: scale(1.05);
+      }
+
+      header {
+          background-color: #ffffff; /* Lighter header */
+          position: sticky;
+          top: 0;
+          z-index: 50;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      nav {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 1rem 1.5rem;
+          max-width: 1280px;
+          margin: 0 auto;
+      }
+
+      .logo {
+          font-size: 1.5rem;
+          font-weight: bold;
+          color: #3b82f6; /* Blue logo */
+          text-decoration: none;
+          transition: color 0.3s ease;
+      }
+
+      .logo:hover {
+          color: #2563eb;
+      }
+
+      .nav-links {
+          display: flex;
+          list-style: none;
+          margin: 0;
+          padding: 0;
+      }
+
+      .nav-links li {
+          margin-left: 2rem;
+      }
+
+      .nav-links a {
+          color: #6b7280; /* Darker link color */
+          text-decoration: none;
+          font-size: 1.125rem;
+          transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+          color: #3b82f6; /* Blue hover color */
+      }
+
+      .mobile-menu-button {
+          display: none;
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: #6b7280;
+      }
+
+      .mobile-menu {
+          display: none;
+          background-color: #ffffff;
+          padding-bottom: 1rem;
+      }
+
+      .mobile-menu ul {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+      }
+
+      .mobile-menu li {
+          padding: 0.5rem 0;
+      }
+
+      .mobile-menu a {
+          display: block;
+          width: 100%;
+          text-align: center;
+          color: #6b7280;
+          text-decoration: none;
+          font-size: 1.25rem;
+          transition: color 0.3s ease;
+      }
+
+      .mobile-menu a:hover {
+          color: #3b82f6;
+      }
+
+      @media (max-width: 768px) {
+          .nav-links {
+              display: none;
+          }
+
+          .mobile-menu-button {
+              display: block;
+          }
+      }
+
+      section {
+          padding: 4rem 1.5rem;
+          text-align: center;
+          max-width: 1280px;
+          margin: 0 auto;
+      }
+
+      .section-subtitle {
+          font-size: 1.25rem;
+          color: #6b7280;
+          margin-bottom: 3rem;
+      }
+
+      .hero-section {
+          height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          position: relative;
+          background: linear-gradient(to top, rgba(230, 242, 255, 0.8), rgba(255, 255, 255, 0.2));
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+      }
+
+      .hero-overlay {
+          position: absolute;
+          inset: 0;
+          background-color: rgba(255, 255, 255, 0.4); /* Lighter overlay */
+      }
+
+      .hero-content {
+          width: 100%;
+          position: relative;
+          z-index: 10;
+          max-width: 48rem;
+      }
+
+      .hero-content h1 {
+          font-size: 3rem;
+          font-weight: bold;
+          color: #333;
+          line-height: 1.2;
+          margin: 0;
+      }
+
+      .hero-content a {
+        margin-bottom: 50px;
+      }
+
+      .hero-content p {
+          margin-top: 1rem;
+          font-size: 1.25rem;
+          color: #4b5563;
+          font-weight: 500;
+      }
+
+      .cta-button {
+          margin-top: 2rem;
+          display: inline-block;
+          padding: 0.75rem 2rem;
+          background-color: #3b82f6;
+          color: white;
+          font-size: 1.125rem;
+          font-weight: 600;
+          border-radius: 9999px;
+          text-decoration: none;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          transition: background-color 0.3s ease, transform 0.3s ease;
+      }
+
+      .cta-button:hover {
+          background-color: #2563eb;
+          transform: scale(1.05);
+      }
+
+      .services-section h2 {
+          font-size: 2.25rem;
+          font-weight: bold;
+          margin-bottom: 1rem;
+          color: #3b82f6;
+      }
+
+      .services-container {
+          display: grid;
+          gap: 2rem;
+          grid-template-columns: repeat(1, minmax(0, 1fr));
+      }
+
+      @media (min-width: 640px) {
+          .services-container {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+      }
+
+      @media (min-width: 1024px) {
+          .services-container {
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+      }
+
+      .service-card {
+          background-color: #ffffff;
+          padding: 2rem;
+          border-radius: 0.75rem;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          transition: box-shadow 0.3s ease, transform 0.3s ease;
+      }
+
+      .service-card:hover {
+          box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+          transform: translateY(-0.5rem);
+      }
+
+      .service-card .service-icon {
+          width: 4rem;
+          height: 4rem;
+          margin: 0 auto 1rem;
+          color: #3b82f6;
+      }
+
+      .service-card h3 {
+          font-size: 1.5rem;
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+          color: #1f2937;
+      }
+
+      .service-card p {
+          color: #6b7280;
+      }
+
+      .gallery-section {
+          background-color: #e2e8f0;
+      }
+
+      .gallery-section h2 {
+          font-size: 2.25rem;
+          font-weight: bold;
+          margin-bottom: 1rem;
+          color: #3b82f6;
+      }
+
+      .gallery-container {
+          display: grid;
+          gap: 2rem;
+          grid-template-columns: repeat(1, minmax(0, 1fr));
+      }
+
+      @media (min-width: 768px) {
+          .gallery-container {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+      }
+
+      @media (min-width: 1024px) {
+          .gallery-container {
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+      }
+
+      .gallery-item {
+          position: relative;
+          overflow: hidden;
+          border-radius: 0.75rem;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .gallery-item img {
+          width: 100%;
+          height: 16rem;
+          object-fit: cover;
+          transition: transform 0.3s ease;
+      }
+
+      .gallery-item:hover img {
+          transform: scale(1.05);
+      }
+
+      .gallery-overlay {
+          position: absolute;
+          inset: 0;
+          background-color: rgba(255, 255, 255, 0.75);
+          opacity: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: opacity 0.3s ease;
+      }
+
+      .gallery-item:hover .gallery-overlay {
+          opacity: 1;
+      }
+
+      .gallery-overlay span {
+          color: #1f2937;
+          font-size: 1.125rem;
+          font-weight: 600;
+      }
+
+      .contact-section h2 {
+          font-size: 2.25rem;
+          font-weight: bold;
+          margin-bottom: 1rem;
+          color: #3b82f6;
+      }
+
+      .contact-content {
+          width: auto;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          margin: 0 auto;
+          text-align: center;
+      }
+
+      .contact-content form {
+          width: 500px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-around;
+          align-items: center;
+          background-color: #ffffff;
+          padding: 2rem;
+          border-radius: 0.75rem;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-group {
+          margin-bottom: 1.5rem;
+      }
+
+      .form-group input,
+      .form-group textarea {
+          width: 100%;
+          padding: 0.75rem 1rem;
+          background-color: #f0f4f8;
+          color: #333;
+          border: 1px solid #d1d5db;
+          border-radius: 0.5rem;
+          transition: border-color 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+          outline: none;
+          border-color: #3b82f6;
+      }
+
+      .submit-button {
+          /* width: 100%; */
+          padding: 0.75rem 1.5rem;
+          background-color: #3b82f6;
+          color: white;
+          font-size: 1.125rem;
+          font-weight: 600;
+          border-radius: 9999px;
+          border: none;
+          cursor: pointer;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          transition: background-color 0.3s ease;
+      }
+
+      .submit-button:hover {
+          background-color: #2563eb;
+      }
+
+      footer {
+          background-color: #e2e8f0;
+          color: #6b7280;
+          padding: 2rem 0;
+          text-align: center;
+      }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">Car Shop</a>
+            <button id="mobile-menu-button" class="mobile-menu-button">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div id="mobile-menu" class="mobile-menu">
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Buy your first car Here.</h1>
+                <p>Providing premium car services and sales for a stellar driving experience.</p>
+                <a href="#contact" class="cta-button">Get a Free Quote</a>
+            </div>
+        </section>
+
+        <section id="services" class="services-section">
+            <h2>Our Services</h2>
+            <p class="section-subtitle">Expert care for your vehicle, from routine maintenance to full-scale repairs.</p>
+            <div class="services-container">
+                <div class="service-card">
+                    <svg class="service-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.196a3.5 3.5 0 10-4.954-4.954M9.548 14.452a3.5 3.5 0 104.954-4.954m-4.954 4.954A7 7 0 0112 19c-3.148 0-5.88-2.146-6.736-5h4.156m10.28-5h-4.156M12 5a7 7 0 014.28 1.452c.856.495 1.57 1.258 2.056 2.158M12 19a7 7 0 01-4.28-1.452c-.856-.495-1.57-1.258-2.056-2.158"></path>
+                    </svg>
+                    <h3>Engine Diagnostics & Repair</h3>
+                    <p>Advanced diagnostics and expert repair services to keep your engine running smoothly and efficiently.</p>
+                </div>
+
+                <div class="service-card">
+                    <svg class="service-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 1.343 3 3v2a3 3 0 11-6 0v-2c0-1.657 1.343-3 3-3zM12 8V5m0 3a5.002 5.002 0 00-4.995 4.995A5.002 5.002 0 0012 19.995a5.002 5.002 0 004.995-4.995A5.002 5.002 0 0012 8zm0 0a2 2 0 100-4 2 2 0 000 4z"></path>
+                    </svg>
+                    <h3>Oil Change & Fluid Check</h3>
+                    <p>Regular oil changes and fluid checks to maintain peak performance and extend the life of your vehicle.</p>
+                </div>
+
+                <div class="service-card">
+                    <svg class="service-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19s-4-6-4-8a4 4 0 018 0c0 2-4 8-4 8zM12 13a2 2 0 100-4 2 2 0 000 4z"></path>
+                    </svg>
+                    <h3>Tire & Wheel Services</h3>
+                    <p>Balancing, rotation, and alignment services to ensure a safe and comfortable ride.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-section" id="gallery">
+            <h2 class="font-bold text-4xl mb-4">Our Cars</h2>
+            <p class="section-subtitle">A showcase of our passion and craftsmanship.</p>
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="https://lionmotors.uz/wp-content/uploads/2020/11/cobalt.jpg" alt="Finished car project" onerror="this.src='https://placehold.co/400x256?text=Image+1'">
+                    <div class="gallery-overlay">
+                        <span>Cobalt</span>
+                    </div>
+                    <h3>12.000$</h3>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.gazeta.uz/media/img/2020/11/tdnCOr16048215473870_b.jpg" alt="Car interior detailing" onerror="this.src='https://placehold.co/400x256?text=Image+2'">
+                    <div class="gallery-overlay">
+                        <span>Malibu</span>
+                    </div>
+                    <h3>28.000$</h3>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://lionmotors.uz/wp-content/uploads/2020/12/15854463_0_224_1280_736_1920x0_80_0_0_83d164df71309c5bb6d3404cc8a812bf.jpg" alt="Custom paint job" onerror="this.src='https://placehold.co/400x256?text=Image+3'">
+                    <div class="gallery-overlay">
+                        <span>Tracker-2</span>
+                    </div>
+                    <h3>20.000$</h3>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.autostrada.uz/wp-content/uploads/2018/09/Avtosalon-GM-Uzbekistan-v-Tashkente-Ofijialnyj-diler-GM-telefony-i-dogovora.jpg" alt="Engine bay work" onerror="this.src='https://placehold.co/400x256?text=Image+4'">
+                    <div class="gallery-overlay">
+                        <span>Nexia</span>
+                    </div>
+                    <h3>10.000$</h3>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://avatars.mds.yandex.net/get-verba/997355/2a0000017347cc48d26df89e77cde364759b/cattouchretcr" alt="Suspension and tires" onerror="this.src='https://placehold.co/400x256?text=Image+5'">
+                    <div class="gallery-overlay">
+                        <span>Spark</span>
+                    </div>
+                    <h3>8.000$</h3>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://car24.uz/wp-content/uploads/2024/01/4a4a27f468ef5856e02e30a3f4e123b6e7d620a3.jpg" alt="Full inspection" onerror="this.src='https://placehold.co/400x256?text=Image+6'">
+                    <div class="gallery-overlay">
+                        <span>Gentra</span>
+                    </div>
+                    <h3>17.000$</h3>
+                    <button class="buy-button">BUY</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="contact-content">
+                <h2>Contact Us</h2>
+                <p class="section-subtitle">Get in touch to schedule an appointment or get a free quote. We're here to help!</p>
+                <form>
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="4" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Car Shop. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu.style.display === 'block') {
+                mobileMenu.style.display = 'none';
+            } else {
+                mobileMenu.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
